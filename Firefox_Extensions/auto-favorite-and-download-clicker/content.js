@@ -1,17 +1,28 @@
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === "clickButtons") {
-    const buttonsDiv = document.querySelector('#content #bigcontainer #info-block #info .buttons');
-    if (buttonsDiv) {
-      const favoriteButton = buttonsDiv.querySelector('#favorite');
-      const downloadLink = buttonsDiv.querySelector('#download');
-      
-      if (favoriteButton) favoriteButton.click();
-      
-      if (downloadLink) {
-        setTimeout(() => {
-          downloadLink.click();
-        }, 1265); // 1000 milliseconds = 1 second || Avg Human Reaction Time is 265ms
-      }
-    }
+chrome.runtime.onMessage.addListener((request) => {
+  if (request.action !== "clickButtons") {
+    return;
+  }
+
+  const favoriteButton = document.querySelector("#favorite");
+  const downloadButton = document.querySelector("#download");
+
+  if (favoriteButton) {
+    favoriteButton.click();
+  }
+
+  if (downloadButton) {
+    setTimeout(() => {
+      downloadButton.click();
+
+      setTimeout(() => {
+        const torrentButton = [...document.querySelectorAll(".download-menu-item")]
+          .find(btn => btn.textContent.trim() === "Torrent");
+
+        if (torrentButton) {
+          torrentButton.click();
+        }
+      }, 250);
+
+    }, 1265); // 1000 milliseconds = 1 second || Avg Human Reaction Time is 265ms
   }
 });
