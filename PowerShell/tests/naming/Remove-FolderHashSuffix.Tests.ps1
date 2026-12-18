@@ -123,4 +123,12 @@ Describe 'Get-RenamedFolderName' {
     }
   }
 
+  Context 'Unicode' {
+    It 'handles unicode folder names' {
+      Get-RenamedFolderName 'Chapître 31_abcdef' | Should -Be 'Chapître 31'
+      Get-RenamedFolderName '章节 32_123abc'      | Should -Be '章节 32'
+      Get-RenamedFolderName 'Kapitel 33_ffeedd'  | Should -Be 'Kapitel 33'
+    }
+  }
+
 }
